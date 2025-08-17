@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Galerie mit Kategorien</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background: white;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .category-banner {
+            width: 100%;
+            max-width: 300px;
+            height: 150px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .category-banner:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+        }
+        .category-content {
+            display: none;
+        }
+        .category-content.active {
+            display: block;
+        }
+        video {
+            width: 100%;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        .description {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 16px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Video Galerie</h1>
+
+        <!-- Kategorien -->
+        <div class="categories">
+            <button onclick="showCategory('Overtakes')">Overtakes</button>
+            <button onclick="showCategory('Mistakes')">Mistakes</button>
+            <button onclick="showCategory('Crashes')">Crashes</button>
+            <button onclick="showCategory('Full Races')">Full Races</button>
+        </div>
+
+        <!-- Kategorie: Technologie -->
+        <div id="technologie" class="category-content">
+            <video controls>
+                <source src="tech1.mp4" type="video/mp4">
+                Dein Browser unterstützt kein HTML5-Video.
+            </video>
+            <p class="description">Tech Video 1: Einführung in KI</p>
+            <video controls>
+                <source src="tech2.mp4" type="video/mp4">
+                Dein Browser unterstützt kein HTML5-Video.
+            </video>
+            <p class="description">Tech Video 2: Grundlagen von Blockchain</p>
+        </div>
+
+        <!-- Kategorie: Bildung -->
+        <div id="bildung" class="category-content">
+            <video controls>
+                <source src="edu1.mp4" type="video/mp4">
+                Dein Browser unterstützt kein HTML5-Video.
+            </video>
+            <p class="description">Bildung Video 1: Mathematik leicht gemacht</p>
+            <video controls>
+                <source src="edu2.mp4" type="video/mp4">
+                Dein Browser unterstützt kein HTML5-Video.
+            </video>
+            <p class="description">Bildung Video 2: Geschichte der Wissenschaft</p>
+        </div>
+
+        <!-- Kategorie: Unterhaltung -->
+        <div id="unterhaltung" class="category-content">
+            <video controls>
+                <source src="ent1.mp4" type="video/mp4">
+                Dein Browser unterstützt kein HTML5-Video.
+            </video>
+            <p class="description">Entertainment Video 1: Lustige Katzen</p>
+            <video controls>
+                <source src="ent2.mp4" type="video/mp4">
+                Dein Browser unterstützt kein HTML5-Video.
+            </video>
+            <p class="description">Entertainment Video 2: Beste Filmtrailer</p>
+        </div>
+
+        <!-- Kategorie: Reisen -->
+        <div id="reisen" class="category-content">
+            <video controls>
+                <source src="travel1.mp4" type="video/mp4">
+                Dein Browser unterstützt kein HTML5-Video.
+            </video>
+            <p class="description">Reise Video 1: Traumhafte Strände</p>
+            <video controls>
+                <source src="travel2.mp4" type="video/mp4">
+                Dein Browser unterstützt kein HTML5-Video.
+            </video>
+            <p class="description">Reise Video 2: Abenteuer in den Bergen</p>
+        </div>
+    </div>
+
+    <script>
+        function showCategory(categoryId) {
+            // Alle Kategorien ausblenden
+            const categories = document.querySelectorAll('.category-content');
+            categories.forEach(category => category.classList.remove('active'));
+
+            // Gewählte Kategorie anzeigen
+            const selectedCategory = document.getElementById(categoryId);
+            if (selectedCategory) {
+                selectedCategory.classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
